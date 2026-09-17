@@ -9,24 +9,7 @@ export default function Hero() {
   const secondaryMagneticRef = useMagnetic(0.2);
 
   return (
-    <section className="relative border-b border-border/40 bg-gradient-to-b from-background to-muted/20 overflow-hidden">
-      {/* Ambient Floating Gradient Blobs (blur-3xl, low opacity, GPU-accelerated) */}
-      <div
-        id="ambient-blob-1"
-        aria-hidden="true"
-        className="absolute -top-16 -left-16 w-80 h-80 rounded-full bg-emerald-600/15 blur-3xl pointer-events-none z-0 animate-blob-1"
-      />
-      <div
-        id="ambient-blob-2"
-        aria-hidden="true"
-        className="absolute top-1/3 -right-20 w-96 h-96 rounded-full bg-amber-500/15 blur-3xl pointer-events-none z-0 animate-blob-2"
-      />
-      <div
-        id="ambient-blob-3"
-        aria-hidden="true"
-        className="absolute -bottom-20 left-1/4 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none z-0 animate-blob-3"
-      />
-
+    <section className="relative border-b border-border/40 bg-background overflow-hidden">
       <div className="container relative z-10 px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8 items-center">
           {/* Left Hero Content */}
@@ -40,12 +23,9 @@ export default function Hero() {
               <ArrowRight className="h-3 w-3 text-muted-foreground" />
             </div>
 
-            {/* Main Heading with continuous shimmer */}
-            <h1 className="animate-text-shimmer text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:leading-[1.1]">
-              Building a Resilient, Inclusive & Prosperous{' '}
-              <span className="underline decoration-border decoration-2 underline-offset-8">
-                Wolaita Sodo
-              </span>
+            {/* Main Heading */}
+            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:leading-[1.1] text-primary">
+              Office of The Mayor, Wolaita Sodo City Administration
             </h1>
 
             {/* Lead Paragraph */}

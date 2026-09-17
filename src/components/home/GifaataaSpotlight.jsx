@@ -7,7 +7,7 @@ export default function GifaataaSpotlight() {
   const magneticButtonRef = useMagnetic(0.2);
 
   return (
-    <section className="border-b border-border/40 py-12 bg-gradient-to-r from-amber-500/10 via-background to-primary/10">
+    <section className="border-b border-border/40 py-12 md:py-16 bg-muted/40">
       <div className="container px-4 sm:px-6 lg:px-8">
         <div className="rounded-2xl border border-border bg-card p-6 sm:p-10 shadow-sm relative overflow-hidden">
           <div className="grid gap-8 lg:grid-cols-12 items-center">
