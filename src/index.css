@@ -108,6 +108,15 @@ body, nav, header, section, footer, div, a, button, input, select, textarea {
   background: hsl(var(--muted-foreground) / 0.5);
 }
 
+/* Hide scrollbar utility for touch/swipe containers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 .civic-topbar {
   position: relative;
   z-index: 60;

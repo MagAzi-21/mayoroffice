@@ -86,26 +86,40 @@ export default function ProjectsTracker() {
         </div>
 
         {/* TabsList Filter Buttons */}
-        <div className="inline-flex h-9 items-center justify-center rounded-lg bg-muted p-1 text-muted-foreground mb-8">
-          {[
-            { key: 'all', label: 'All Projects' },
-            { key: 'mobility', label: 'Urban Mobility' },
-            { key: 'water', label: 'Water & Sanitation' },
-            { key: 'commerce', label: 'Trade & Commerce' },
-          ].map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => setActiveTab(tab.key)}
-              className={`inline-flex items-center justify-center whitespace-nowrap rounded-md px-3 py-1 text-xs font-medium ring-offset-background transition-all focus-visible:outline-none cursor-pointer ${
-                activeTab === tab.key
-                  ? 'bg-background text-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div className="relative w-full mb-8">
+          <div className="w-full overflow-x-auto no-scrollbar py-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div className="inline-flex h-10 items-center rounded-xl bg-muted/80 backdrop-blur border border-border/50 p-1 text-muted-foreground min-w-max shadow-sm">
+              {[
+                { key: 'all', label: 'All Projects' },
+                { key: 'mobility', label: 'Urban Mobility' },
+                { key: 'water', label: 'Water & Sanitation' },
+                { key: 'commerce', label: 'Trade & Commerce' },
+              ].map((tab) => {
+                const isActive = activeTab === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={(e) => {
+                      setActiveTab(tab.key);
+                      e.currentTarget.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'nearest',
+                        inline: 'center',
+                      });
+                    }}
+                    className={`inline-flex items-center justify-center whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shrink-0 ${
+                      isActive
+                        ? 'bg-background text-foreground shadow-sm font-semibold'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-background/40'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Project Cards Grid */}
