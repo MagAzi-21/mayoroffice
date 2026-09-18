@@ -12,12 +12,19 @@ export default function CivicTopbar() {
         setIsLangOpen(false);
       }
     }
+    function handleScroll() {
+      setIsLangOpen(false);
+    }
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (
-    <div className="civic-topbar relative z-30 border-b border-border/40 bg-muted/40 text-muted-foreground text-xs py-1.5 px-4 sm:px-6 lg:px-8">
+    <div className="civic-topbar relative z-50 border-b border-border/40 bg-muted/40 text-muted-foreground text-xs py-1.5 px-4 sm:px-6 lg:px-8">
       <div className="container flex items-center justify-between">
         {/* Desktop / Tablet Branding (hidden on mobile) */}
         <div className="hidden sm:flex items-center gap-3">
@@ -78,7 +85,7 @@ export default function CivicTopbar() {
                   <button
                     type="button"
                     onClick={() => {
-                      alert('የአማርኛ ስሪት በዝግጅት ላይ ነው። (Amharic translation in preparation)');
+                      alert('አማርኛ በዝግጅት ላይ ነው። (Amharic translation in preparation)');
                       setIsLangOpen(false);
                     }}
                     className="w-full text-left block rounded-sm px-2 py-1.5 text-xs font-medium hover:bg-accent hover:text-accent-foreground cursor-pointer"
@@ -88,7 +95,7 @@ export default function CivicTopbar() {
                   <button
                     type="button"
                     onClick={() => {
-                      alert('Wolaitta Dootta birshoy giigidaasin dees. (Wolayttatto in preparation)');
+                      alert('Wolaitta Doonay giigidii dees. (Wolayttatto in preparation)');
                       setIsLangOpen(false);
                     }}
                     className="w-full text-left block rounded-sm px-2 py-1.5 text-xs font-medium hover:bg-accent hover:text-accent-foreground cursor-pointer"
