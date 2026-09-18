@@ -119,11 +119,11 @@ body, nav, header, section, footer, div, a, button, input, select, textarea {
 
 .civic-topbar {
   position: relative;
-  z-index: 30;
+  z-index: 50;
 }
 
 .dropdown-content {
-  z-index: 45 !important;
+  z-index: 60 !important;
 }
 
 /* Lenis Smooth Scrolling Styles */
