@@ -32,7 +32,7 @@ export default function MobileSheet({ isOpen, onClose }) {
     <>
       {/* Backdrop */}
       <div
-        className={`fixed inset-0 z-50 bg-black/80 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={onClose}
@@ -40,24 +40,28 @@ export default function MobileSheet({ isOpen, onClose }) {
 
       {/* Drawer Panel */}
       <div
-        className={`fixed inset-y-0 right-0 z-50 w-full max-w-xs bg-background p-6 shadow-lg transition-transform duration-300 border-l border-border md:hidden flex flex-col justify-between ${
+        className={`fixed inset-y-0 right-0 z-[100] w-full max-w-xs bg-background p-6 shadow-2xl transition-transform duration-300 border-l border-border md:hidden flex flex-col justify-between overflow-y-auto ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
         <div>
           <div className="flex items-center justify-between pb-4 border-b border-border">
-            <div className="flex items-center space-x-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                <Landmark className="h-3.5 w-3.5" />
+            <div className="flex items-center space-x-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-sm">
+                <Landmark className="h-4 w-4" />
               </div>
-              <span className="text-sm font-bold tracking-tight">Wolaita Sodo City</span>
+              <div className="flex flex-col">
+                <span className="text-sm font-bold tracking-tight text-foreground leading-none">Office of the Mayor</span>
+                <span className="text-[10px] font-medium text-muted-foreground tracking-wider uppercase mt-0.5">Wolaita Sodo City</span>
+              </div>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring"
+              aria-label="Close menu"
+              className="rounded-md p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
             >
-              <X className="h-4 w-4" />
+              <X className="h-5 w-5" />
             </button>
           </div>
 

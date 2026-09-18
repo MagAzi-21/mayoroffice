@@ -17,9 +17,10 @@ export default function CivicTopbar() {
   }, []);
 
   return (
-    <div className="civic-topbar relative z-[60] border-b border-border/40 bg-muted/40 text-muted-foreground text-xs py-2 px-4 sm:px-6 lg:px-8">
-      <div className="container flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
+    <div className="civic-topbar relative z-30 border-b border-border/40 bg-muted/40 text-muted-foreground text-xs py-1.5 px-4 sm:px-6 lg:px-8">
+      <div className="container flex items-center justify-between">
+        {/* Desktop / Tablet Branding (hidden on mobile) */}
+        <div className="hidden sm:flex items-center gap-3">
           <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
             <Landmark className="h-3.5 w-3.5 text-primary" />
             Office of the Mayor
@@ -39,53 +40,64 @@ export default function CivicTopbar() {
             UNESCO 2025 (Gifaataa)
           </Link>
         </div>
-        <div className="flex items-center gap-4 text-xs">
-          <span className="inline-flex items-center gap-1">
-            <Phone className="h-3 w-3 text-muted-foreground" />
-            Hotline: <strong className="font-semibold text-foreground">981</strong> / +251 46 551 2100
-          </span>
-          <span className="text-border">|</span>
-          <div className="relative" ref={langMenuRef}>
-            <button
-              type="button"
-              onClick={() => setIsLangOpen(!isLangOpen)}
-              className="inline-flex items-center gap-1 rounded-md border border-input bg-background px-2 py-0.5 text-xs font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-            >
-              <Globe className="h-3 w-3" />
-              <span>English (EN)</span>
-              <ChevronDown className="h-3 w-3 text-muted-foreground" />
-            </button>
-            {isLangOpen && (
-              <div className="dropdown-content absolute right-0 mt-1 w-36 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-xl z-[70]">
-                <button
-                  type="button"
-                  onClick={() => setIsLangOpen(false)}
-                  className="w-full text-left block rounded-sm px-2 py-1.5 text-xs font-medium bg-accent text-accent-foreground"
-                >
-                  English (EN)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    alert('የአማርኛ ስሪት በዝግጅት ላይ ነው። (Amharic translation in preparation)');
-                    setIsLangOpen(false);
-                  }}
-                  className="w-full text-left block rounded-sm px-2 py-1.5 text-xs font-medium hover:bg-accent hover:text-accent-foreground"
-                >
-                  አማርኛ (AM)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    alert('Wolaitta Dootta birshoy giigidaasin dees. (Wolayttatto in preparation)');
-                    setIsLangOpen(false);
-                  }}
-                  className="w-full text-left block rounded-sm px-2 py-1.5 text-xs font-medium hover:bg-accent hover:text-accent-foreground"
-                >
-                  Wolayttatto (WAL)
-                </button>
-              </div>
-            )}
+
+        {/* Hotline & Language Selector (on mobile: full width, spaced between) */}
+        <div className="flex items-center justify-between sm:justify-end gap-3 sm:gap-4 w-full sm:w-auto text-xs">
+          <a
+            href="tel:981"
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+          >
+            <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
+            <span>
+              Hotline: <strong className="font-semibold text-foreground">981</strong>
+              <span className="hidden min-[360px]:inline text-muted-foreground"> / +251 46 551 2100</span>
+            </span>
+          </a>
+
+          <div className="flex items-center gap-2">
+            <span className="text-border hidden sm:inline">|</span>
+            <div className="relative" ref={langMenuRef}>
+              <button
+                type="button"
+                onClick={() => setIsLangOpen(!isLangOpen)}
+                className="inline-flex items-center gap-1.5 rounded-md border border-input bg-background px-2.5 py-1 text-xs font-medium hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring shadow-xs cursor-pointer whitespace-nowrap"
+              >
+                <Globe className="h-3 w-3 text-muted-foreground" />
+                <span>English (EN)</span>
+                <ChevronDown className="h-3 w-3 text-muted-foreground transition-transform" />
+              </button>
+              {isLangOpen && (
+                <div className="dropdown-content absolute right-0 mt-1 w-36 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-xl z-40">
+                  <button
+                    type="button"
+                    onClick={() => setIsLangOpen(false)}
+                    className="w-full text-left block rounded-sm px-2 py-1.5 text-xs font-medium bg-accent text-accent-foreground cursor-pointer"
+                  >
+                    English (EN)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      alert('የአማርኛ ስሪት በዝግጅት ላይ ነው። (Amharic translation in preparation)');
+                      setIsLangOpen(false);
+                    }}
+                    className="w-full text-left block rounded-sm px-2 py-1.5 text-xs font-medium hover:bg-accent hover:text-accent-foreground cursor-pointer"
+                  >
+                    አማርኛ (AM)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      alert('Wolaitta Dootta birshoy giigidaasin dees. (Wolayttatto in preparation)');
+                      setIsLangOpen(false);
+                    }}
+                    className="w-full text-left block rounded-sm px-2 py-1.5 text-xs font-medium hover:bg-accent hover:text-accent-foreground cursor-pointer"
+                  >
+                    Wolayttatto (WAL)
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
