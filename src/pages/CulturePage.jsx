@@ -34,8 +34,10 @@ import {
   Heart,
   Mountain,
   Download,
+  Headphones,
 } from 'lucide-react';
 import { useMagnetic } from '../hooks/useMagnetic';
+import LearnWolayttatto from '../components/LearnWolayttatto';
 
 export default function CulturePage() {
   const [activePhase, setActivePhase] = useState('phase1');
@@ -79,6 +81,13 @@ export default function CulturePage() {
               <span className="inline-flex items-center rounded-md border border-border px-2.5 py-0.5 text-xs font-semibold bg-background text-foreground">
                 ጊፋታ • "The Beginning"
               </span>
+              <a
+                href="#learn-wolayttatto"
+                className="inline-flex items-center rounded-md border border-[#0B4632]/30 px-2.5 py-0.5 text-xs font-semibold bg-[#0B4632]/10 text-[#0B4632] hover:bg-[#0B4632]/20 transition-colors gap-1.5"
+              >
+                <Headphones className="h-3.5 w-3.5" />
+                Spoken Audio Lab
+              </a>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground mt-2">
               Gifaataa: The Bridge from Darkness to Light
@@ -834,6 +843,11 @@ export default function CulturePage() {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Interactive Micro-Learning: Learn Wolayttatto */}
+      <section className="border-b border-border/40 py-12 md:py-20 bg-background" id="learn-wolayttatto">
+        <LearnWolayttatto />
       </section>
 
       {/* 2026 Festival Schedule Section with Download Action */}

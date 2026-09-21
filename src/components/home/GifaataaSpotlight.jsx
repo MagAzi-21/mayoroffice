@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Compass, Calendar } from 'lucide-react';
+import { Sparkles, Compass, Calendar, Headphones } from 'lucide-react';
 import { useMagnetic } from '../../hooks/useMagnetic';
 
 export default function GifaataaSpotlight() {
@@ -37,6 +37,13 @@ export default function GifaataaSpotlight() {
                 >
                   <Calendar className="h-4 w-4" />
                   2026 Festival Schedule & Guide
+                </Link>
+                <Link
+                  to="/learn-wolaytta"
+                  className="inline-flex items-center justify-center rounded-md text-sm font-semibold border border-[#0B4632]/40 bg-[#0B4632]/10 text-[#0B4632] dark:text-emerald-300 hover:bg-[#0B4632]/20 h-9 px-4 py-2 shadow-sm gap-2 transition-colors"
+                >
+                  <Headphones className="h-4 w-4 text-[#DDA10C]" />
+                  Spoken Audio Lab
                 </Link>
               </div>
             </div>

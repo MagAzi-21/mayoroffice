@@ -82,6 +82,7 @@ export default function Footer() {
               <li><Link to="/vision" className="hover:text-foreground transition-colors">2026 Vision</Link></li>
               <li><Link to="/projects" className="hover:text-foreground transition-colors">Capital Projects</Link></li>
               <li><Link to="/culture" className="hover:text-foreground transition-colors">Culture (Gifaataa)</Link></li>
+              <li><Link to="/learn-wolaytta" className="hover:text-foreground transition-colors text-primary font-medium">Learn Wolayttatto (Audio Lab)</Link></li>
               <li><Link to="/citizen-hub" className="hover:text-foreground transition-colors">Citizen Hub</Link></li>
               <li><Link to="/news" className="hover:text-foreground transition-colors">Media Centre</Link></li>
               <li><Link to="/contact" className="hover:text-foreground transition-colors">Contact Office</Link></li>

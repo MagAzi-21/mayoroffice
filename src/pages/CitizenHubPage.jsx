@@ -19,6 +19,7 @@ import {
   FileCheck,
   FileText,
   Download,
+  Headphones,
 } from 'lucide-react';
 
 export default function CitizenHubPage() {
@@ -172,6 +173,29 @@ export default function CitizenHubPage() {
                 </Link>
               </div>
             </div>
+          </div>
+
+          {/* Civic & Cultural Language Orientation Banner */}
+          <div className="rounded-2xl border border-border/80 bg-gradient-to-r from-[#0B4632]/10 via-[#DDA10C]/10 to-transparent p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#0B4632] text-white">
+                <Headphones className="h-3.5 w-3.5" />
+                <span>Civic Hospitality & Linguistic Orientation</span>
+              </div>
+              <h3 className="text-xl font-bold tracking-tight text-foreground">
+                Learn Spoken Wolayttatto: Essential Civic & Festival Dialogue
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Connect with municipal personnel, community elders, and local merchants with confidence. Practice authentic audio pronunciations guided by cultural mentors.
+              </p>
+            </div>
+            <Link
+              to="/learn-wolaytta"
+              className="inline-flex items-center justify-center rounded-lg text-xs font-bold bg-[#0B4632] text-white hover:bg-[#0B4632]/90 h-11 px-5 shadow gap-2 transition-all shrink-0"
+            >
+              <span>Launch Audio Lab</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>

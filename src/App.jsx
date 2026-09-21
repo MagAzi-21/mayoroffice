@@ -14,6 +14,7 @@ import CulturePage from './pages/CulturePage';
 import CitizenHubPage from './pages/CitizenHubPage';
 import MediaNewsPage from './pages/MediaNewsPage';
 import ContactPage from './pages/ContactPage';
+import LearnWolayttaPage from './pages/LearnWolayttaPage';
 
 // Scroll to top or anchor on route change
 function ScrollToTop() {
@@ -51,6 +52,8 @@ function MainApp() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/culture" element={<CulturePage />} />
           <Route path="/gifaataa" element={<CulturePage />} />
+          <Route path="/learn-wolaytta" element={<LearnWolayttaPage />} />
+          <Route path="/language" element={<LearnWolayttaPage />} />
           <Route path="/citizen-hub" element={<CitizenHubPage />} />
           <Route path="/news" element={<MediaNewsPage />} />
           <Route path="/blog" element={<MediaNewsPage />} />
@@ -63,6 +66,7 @@ function MainApp() {
     </Router>
   );
 }
+
 
 export default function App() {
   return (

@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Landmark, X } from 'lucide-react';
+import { Landmark, X, ChevronDown, Award, Headphones } from 'lucide-react';
 
 export default function MobileSheet({ isOpen, onClose }) {
   const location = useLocation();
+  const [isCultureExpanded, setIsCultureExpanded] = useState(true);
 
   useEffect(() => {
     if (isOpen) {
@@ -16,17 +17,25 @@ export default function MobileSheet({ isOpen, onClose }) {
     };
   }, [isOpen]);
 
-  const navItems = [
+  const navItemsBefore = [
     { label: 'Home', path: '/' },
     { label: 'The Mayor', path: '/about' },
     { label: 'Executive Cabinet', path: '/team' },
     { label: 'Vision & Pillars', path: '/vision' },
     { label: 'Projects', path: '/projects' },
-    { label: 'Culture (Gifaataa)', path: '/culture' },
+  ];
+
+  const navItemsAfter = [
     { label: 'Citizen Hub', path: '/citizen-hub' },
     { label: 'Media & Speeches', path: '/news' },
     { label: 'Contact', path: '/contact' },
   ];
+
+  const isCultureActive =
+    location.pathname === '/culture' ||
+    location.pathname === '/gifaataa' ||
+    location.pathname === '/learn-wolaytta' ||
+    location.pathname === '/language';
 
   return (
     <>
@@ -65,8 +74,83 @@ export default function MobileSheet({ isOpen, onClose }) {
             </button>
           </div>
 
-          <nav className="flex flex-col gap-2 py-6 text-sm font-medium">
-            {navItems.map((item) => {
+          <nav className="flex flex-col gap-1.5 py-5 text-sm font-medium">
+            {navItemsBefore.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={onClose}
+                  className={`px-3 py-2 rounded-md transition-colors ${
+                    isActive
+                      ? 'bg-accent text-accent-foreground font-semibold'
+                      : 'hover:bg-accent hover:text-accent-foreground text-muted-foreground'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+
+            {/* Collapsible Culture & Heritage Section */}
+            <div className="py-1">
+              <button
+                type="button"
+                onClick={() => setIsCultureExpanded((prev) => !prev)}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-md transition-colors ${
+                  isCultureActive
+                    ? 'bg-accent/60 text-accent-foreground font-semibold'
+                    : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+                }`}
+              >
+                <span>Culture & Heritage</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    isCultureExpanded ? 'rotate-180 text-foreground' : 'text-muted-foreground'
+                  }`}
+                />
+              </button>
+
+              {/* Sub-Items Slide-Down */}
+              {isCultureExpanded && (
+                <div className="pl-3 pr-1 pt-1 space-y-1 animate-in fade-in-0 duration-200">
+                  <Link
+                    to="/culture"
+                    onClick={onClose}
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium transition-colors ${
+                      location.pathname === '/culture'
+                        ? 'bg-primary/10 text-primary font-semibold'
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    }`}
+                  >
+                    <Award className="h-3.5 w-3.5 text-[#B91C1C]" />
+                    <div className="flex items-center justify-between w-full">
+                      <span>Gifaataa Festival</span>
+                      <span className="text-[10px] text-[#B91C1C] font-bold">UNESCO</span>
+                    </div>
+                  </Link>
+
+                  <Link
+                    to="/learn-wolaytta"
+                    onClick={onClose}
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-medium transition-colors ${
+                      location.pathname === '/learn-wolaytta'
+                        ? 'bg-primary/10 text-primary font-semibold'
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    }`}
+                  >
+                    <Headphones className="h-3.5 w-3.5 text-[#0B4632]" />
+                    <div className="flex items-center justify-between w-full">
+                      <span>Language Hub</span>
+                      <span className="text-[10px] text-[#DDA10C] font-bold bg-[#DDA10C]/10 px-1.5 py-0.2 rounded">Audio Studio</span>
+                    </div>
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {navItemsAfter.map((item) => {
               const isActive = location.pathname === item.path;
               return (
                 <Link
@@ -85,6 +169,7 @@ export default function MobileSheet({ isOpen, onClose }) {
             })}
           </nav>
         </div>
+
 
         <div className="pt-4 border-t border-border flex flex-col gap-2">
           <a
